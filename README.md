@@ -4,7 +4,7 @@ Sitio estático en **Jekyll** con diseño moderno oscuro para organizar coleccio
 
 ## Colecciones iniciales
 
-- **Juegos**: `titulo`, `consola`, `imagen`
+- **Juegos**: `titulo`, `consola`, `ean`, `imagen`
 - **Funko Pop!**: `numero`, `nombre`, `serie`, `imagen`
 - **Consolas**: `nombre`, `imagen`
 
@@ -33,9 +33,9 @@ En **Settings → Secrets and variables → Actions** del repositorio debes tene
 
 Cada colección tiene su propia base de datos. El script tolera mayúsculas, minúsculas y tildes:
 
-- Para **Juegos**: `Título` (Title/Text), `Consola` (Select/Text), `Imagen` (URL / External).
+- Para **Juegos**: `Nombre` / `Título` (Title/Text), `Consola` (Relation/Select/Text), `EAN` (Text), `Imagen` (URL / External).
 - Para **Funko Pop!**: `Número` (Text/Number), `Nombre` (Title/Text), `Serie` (Select/Text), `Imagen` (URL / External).
-- Para **Consolas**: `Nombre` (Title/Text), `Imagen` (URL / External).
+- Para **Consolas**: `Nombre` (Title/Text), `La tengo` (Checkbox; solo se sincronizan las marcadas), `Imagen` (URL / External).
 
 ## Desarrollo local con Docker
 

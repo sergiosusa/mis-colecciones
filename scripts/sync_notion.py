@@ -18,9 +18,9 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "_data"
 
 COLLECTION_ENV_MAP: Dict[str, Tuple[str, ...]] = {
+    "consolas": ("NOTION_DATABASE_CONSOLAS",),
     "juegos": ("NOTION_DATABASE_JUEGOS", "NOTION_DATABASE_ID"),
     "funko_pop": ("NOTION_DATABASE_FUNKO_POP",),
-    "consolas": ("NOTION_DATABASE_CONSOLAS",),
 }
 
 
@@ -30,7 +30,47 @@ def normalize_key(text: str) -> str:
     return re.sub(r"\s+", " ", without_accents).strip().lower()
 
 
-def extract_plain_text(prop: Optional[Dict[str, Any]]) -> str:
+def extract_page_title(page: Dict[str, Any]) -> str:
+    props = page.get("properties") or {}
+    for prop in props.values():
+        if isinstance(prop, dict) and prop.get("type") == "title":
+            return extract_plain_text(prop)
+    return ""
+
+
+def resolve_page_title(
+    page_id: str,
+    token: Optional[str] = None,
+    cache: Optional[Dict[str, str]] = None,
+) -> str:
+    if cache is not None and page_id in cache:
+        return cache[page_id]
+    if not token:
+        return ""
+
+    url = f"https://api.notion.com/v1/pages/{page_id}"
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Notion-Version": NOTION_API_VERSION,
+    }
+    try:
+        resp = requests.get(url, headers=headers, timeout=30)
+        resp.raise_for_status()
+        title = extract_page_title(resp.json())
+    except requests.RequestException as exc:
+        print(f"Aviso: no se pudo resolver la página relacionada '{page_id}': {exc}", file=sys.stderr)
+        title = ""
+
+    if cache is not None:
+        cache[page_id] = title
+    return title
+
+
+def extract_plain_text(
+    prop: Optional[Dict[str, Any]],
+    token: Optional[str] = None,
+    page_cache: Optional[Dict[str, str]] = None,
+) -> str:
     if not prop:
         return ""
     ptype = prop.get("type")
@@ -48,6 +88,17 @@ def extract_plain_text(prop: Optional[Dict[str, Any]]) -> str:
         return ", ".join((item.get("name") or "").strip() for item in items if item.get("name"))
     if ptype == "url":
         return (prop.get("url") or "").strip()
+    if ptype == "relation":
+        relations = prop.get("relation") or []
+        titles: List[str] = []
+        for rel in relations:
+            rel_id = rel.get("id")
+            if not rel_id:
+                continue
+            title = resolve_page_title(rel_id, token=token, cache=page_cache)
+            if title:
+                titles.append(title)
+        return ", ".join(titles)
     return ""
 
 
@@ -104,23 +155,58 @@ def query_database(token: str, database_id: str) -> List[Dict[str, Any]]:
     return pages
 
 
-def build_item(page: Dict[str, Any], collection_key: str) -> Dict[str, str]:
+def extract_checkbox(prop: Optional[Dict[str, Any]]) -> Optional[bool]:
+    if not prop or prop.get("type") != "checkbox":
+        return None
+    return bool(prop.get("checkbox"))
+
+
+def should_include_page(page: Dict[str, Any], collection_key: str) -> bool:
+    props = page.get("properties") or {}
+    if collection_key == "consolas":
+        owned = extract_checkbox(
+            get_prop(props, "la tengo", "tengo", "en coleccion", "owned", "en posesion")
+        )
+        if owned is not None:
+            return owned
+    return True
+
+
+def build_item(
+    page: Dict[str, Any],
+    collection_key: str,
+    token: Optional[str] = None,
+    page_cache: Optional[Dict[str, str]] = None,
+) -> Dict[str, str]:
     props = page.get("properties") or {}
     imagen = resolve_image(page)
 
     if collection_key == "juegos":
-        titulo = extract_plain_text(get_prop(props, "titulo", "title", "nombre", "name"))
-        consola = extract_plain_text(get_prop(props, "consola", "console", "plataforma", "platform"))
-        return {"titulo": titulo, "consola": consola, "imagen": imagen}
+        titulo = extract_plain_text(
+            get_prop(props, "nombre", "name", "titulo", "title"),
+            token=token,
+            page_cache=page_cache,
+        )
+        consola = extract_plain_text(
+            get_prop(props, "consola", "console", "plataforma", "platform"),
+            token=token,
+            page_cache=page_cache,
+        )
+        ean = extract_plain_text(
+            get_prop(props, "ean", "codigo de barras", "barcode"),
+            token=token,
+            page_cache=page_cache,
+        )
+        return {"titulo": titulo, "consola": consola, "ean": ean, "imagen": imagen}
 
     if collection_key == "funko_pop":
-        numero = extract_plain_text(get_prop(props, "numero", "number", "num", "#"))
-        nombre = extract_plain_text(get_prop(props, "nombre", "name", "titulo", "title"))
-        serie = extract_plain_text(get_prop(props, "serie", "series", "franquicia", "franchise"))
+        numero = extract_plain_text(get_prop(props, "numero", "number", "num", "#"), token=token, page_cache=page_cache)
+        nombre = extract_plain_text(get_prop(props, "nombre", "name", "titulo", "title"), token=token, page_cache=page_cache)
+        serie = extract_plain_text(get_prop(props, "serie", "series", "franquicia", "franchise"), token=token, page_cache=page_cache)
         return {"numero": numero, "nombre": nombre, "serie": serie, "imagen": imagen}
 
     if collection_key == "consolas":
-        nombre = extract_plain_text(get_prop(props, "nombre", "name", "titulo", "title", "consola"))
+        nombre = extract_plain_text(get_prop(props, "nombre", "name", "titulo", "title", "consola"), token=token, page_cache=page_cache)
         return {"nombre": nombre, "imagen": imagen}
 
     return {}
@@ -151,6 +237,7 @@ def main() -> int:
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     synced_any = False
+    page_cache: Dict[str, str] = {}
 
     for col_key, env_names in COLLECTION_ENV_MAP.items():
         database_id = resolve_database_id(env_names)
@@ -159,12 +246,21 @@ def main() -> int:
             continue
 
         pages = query_database(token, database_id)
+        for page in pages:
+            page_id = page.get("id")
+            if page_id and page_id not in page_cache:
+                title = extract_page_title(page)
+                if title:
+                    page_cache[page_id] = title
+
         items: List[Dict[str, str]] = []
 
         for page in pages:
             if page.get("archived"):
                 continue
-            item = build_item(page, col_key)
+            if not should_include_page(page, col_key):
+                continue
+            item = build_item(page, col_key, token=token, page_cache=page_cache)
             if any(v for k, v in item.items() if k != "imagen"):
                 items.append(item)
 

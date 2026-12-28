@@ -17,6 +17,11 @@
       label: Consola
       type: select
       filterable: true
+    - key: ean
+      label: EAN
+      type: text
+      filterable: true
+      placeholder: "Ej. 004549642..."
 
 - id: funko-pop
   data_key: funko_pop
