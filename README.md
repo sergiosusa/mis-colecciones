@@ -34,7 +34,7 @@ En **Settings → Secrets and variables → Actions** del repositorio debes tene
 Cada colección tiene su propia base de datos. El script tolera mayúsculas, minúsculas y tildes:
 
 - Para **Juegos**: `Nombre` / `Título` (Title/Text), `Consola` (Relation/Select/Text), `EAN` (Text), `Imagen` (URL / External).
-- Para **Funko Pop!**: `Número` (Text/Number), `Nombre` (Title/Text), `Serie` (Select/Text), `Imagen` (URL / External).
+- Para **Funko Pop!**: `Number` / `Número` (Text/Number), `Name` / `Nombre` (Title/Text), `Collection` / `Serie` (Text/Select), `Image` / `Imagen` (URL / Text / External).
 - Para **Consolas**: `Nombre` (Title/Text), `La tengo` (Checkbox; solo se sincronizan las marcadas), `Imagen` (URL / External).
 
 ## Desarrollo local con Docker

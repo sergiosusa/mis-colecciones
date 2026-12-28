@@ -118,6 +118,10 @@ def resolve_image(page: Dict[str, Any]) -> str:
         ptype = img_prop.get("type")
         if ptype == "url" and img_prop.get("url"):
             return img_prop["url"].strip()
+        if ptype in ("rich_text", "title"):
+            text_url = extract_plain_text(img_prop).strip()
+            if text_url:
+                return text_url
         if ptype == "files":
             files = img_prop.get("files") or []
             if files:
@@ -215,7 +219,11 @@ def build_item(
     if collection_key == "funko_pop":
         numero = extract_plain_text(get_prop(props, "numero", "number", "num", "#"), token=token, page_cache=page_cache)
         nombre = extract_plain_text(get_prop(props, "nombre", "name", "titulo", "title"), token=token, page_cache=page_cache)
-        serie = extract_plain_text(get_prop(props, "serie", "series", "franquicia", "franchise"), token=token, page_cache=page_cache)
+        serie = extract_plain_text(
+            get_prop(props, "collection", "coleccion", "serie", "series", "franquicia", "franchise"),
+            token=token,
+            page_cache=page_cache,
+        )
         return {"numero": numero, "nombre": nombre, "serie": serie, "imagen": imagen}
 
     if collection_key == "consolas":
