@@ -85,8 +85,11 @@
     {% if item.imagen and item.imagen != "" %}
       {% if item.imagen contains "://" %}
         {% assign img_src = item.imagen %}
-      {% else %}
+      {% elsif item.imagen contains "/" %}
         {% assign img_src = item.imagen | relative_url %}
+      {% else %}
+        {% assign local_img_path = "/assets/images/collections/" | append: collection.data_key | append: "/" | append: item.imagen %}
+        {% assign img_src = local_img_path | relative_url %}
       {% endif %}
     {% endif %}
 
