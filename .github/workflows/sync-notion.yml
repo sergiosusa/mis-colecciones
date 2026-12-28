@@ -1,0 +1,48 @@
+name: Sincronizar colecciones desde Notion
+
+on:
+  schedule:
+    # Todos los días a las 06:00 UTC (ajusta a '0 4 * * *' / '0 5 * * *' si deseas 06:00 hora España)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-notion:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.REPO_PUSH_TOKEN }}
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependencias
+        run: pip install -r scripts/requirements.txt
+
+      - name: Sincronizar bases de datos de Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
+          NOTION_DATABASE_JUEGOS: ${{ secrets.NOTION_DATABASE_JUEGOS }}
+          NOTION_DATABASE_FUNKO_POP: ${{ secrets.NOTION_DATABASE_FUNKO_POP }}
+          NOTION_DATABASE_CONSOLAS: ${{ secrets.NOTION_DATABASE_CONSOLAS }}
+        run: python scripts/sync_notion.py
+
+      - name: Hacer commit y push si hay cambios
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add _data/
+            git commit -m "chore: sincronizar colecciones desde Notion"
+            git push
+          else
+            echo "Sin cambios en las colecciones."
+          fi

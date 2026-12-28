@@ -1,0 +1,21 @@
+title: Mis Colecciones
+description: Catálogo de videojuegos, Funko Pop!, consolas y otros coleccionables.
+lang: es
+baseurl: ""
+url: ""
+
+markdown: kramdown
+permalink: pretty
+
+plugins:
+  - jekyll-seo-tag
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - Dockerfile
+  - docker-compose.yml
+  - .dockerignore
+  - scripts/
+  - .github/

@@ -1,0 +1,32 @@
+---
+layout: default
+title: Inicio
+---
+
+<section class="hero-banner" aria-label="Presentación">
+  <div class="hero-banner-bg" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <h1>Todas mis colecciones en <span class="hero-highlight">un solo lugar</span></h1>
+    <p class="hero-subtitle">
+      Explora el catálogo organizado por categoría, filtra al instante por cualquiera de sus campos y consulta cada elemento en detalle.
+    </p>
+  </div>
+
+  <div class="hero-showcase" aria-label="Accesos rápidos a colecciones">
+    {% for col in site.data.collections %}
+      <a
+        href="{{ col.url | relative_url }}"
+        class="hero-showcase-card"
+        style="--collection-accent: {{ col.accent | default: '#6366f1' }};"
+      >
+        <span class="hero-showcase-icon" aria-hidden="true">{{ col.icon }}</span>
+        <span class="hero-showcase-info">
+          <span class="hero-showcase-name">{{ col.name }}</span>
+          <span class="hero-showcase-meta">Ver catálogo</span>
+        </span>
+        <span class="hero-showcase-arrow" aria-hidden="true">→</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>

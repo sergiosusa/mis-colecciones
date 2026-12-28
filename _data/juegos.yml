@@ -1,0 +1,19 @@
+- titulo: "The Legend of Zelda: Tears of the Kingdom"
+  consola: Nintendo Switch
+  imagen: /assets/images/samples/juego-zelda.svg
+
+- titulo: Elden Ring
+  consola: PlayStation 5
+  imagen: ""
+
+- titulo: Super Mario Odyssey
+  consola: Nintendo Switch
+  imagen: ""
+
+- titulo: Bloodborne
+  consola: PlayStation 4
+  imagen: ""
+
+- titulo: Halo Infinite
+  consola: Xbox Series X
+  imagen: ""

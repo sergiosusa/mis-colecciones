@@ -1,0 +1,61 @@
+- id: juegos
+  data_key: juegos
+  name: Juegos
+  description: Videojuegos físicos y digitales organizados por título y plataforma.
+  icon: "🎮"
+  accent: "#6366f1"
+  url: /colecciones/juegos/
+  title_field: titulo
+  subtitle_field: consola
+  fields:
+    - key: titulo
+      label: Título
+      type: text
+      filterable: true
+      placeholder: "Ej. Zelda, Mario..."
+    - key: consola
+      label: Consola
+      type: select
+      filterable: true
+
+- id: funko-pop
+  data_key: funko_pop
+  name: Funko Pop!
+  description: Figuras coleccionables ordenadas por número de caja y serie.
+  icon: "🧸"
+  accent: "#ec4899"
+  url: /colecciones/funko-pop/
+  title_field: nombre
+  subtitle_field: serie
+  badge_field: numero
+  badge_prefix: "#"
+  fields:
+    - key: numero
+      label: Número
+      type: text
+      filterable: true
+      placeholder: "Ej. 142"
+    - key: nombre
+      label: Nombre
+      type: text
+      filterable: true
+      placeholder: "Ej. Spider-Man..."
+    - key: serie
+      label: Serie
+      type: select
+      filterable: true
+
+- id: consolas
+  data_key: consolas
+  name: Consolas
+  description: Sistemas y consolas retro y actuales de la colección.
+  icon: "🕹️"
+  accent: "#06b6d4"
+  url: /colecciones/consolas/
+  title_field: nombre
+  fields:
+    - key: nombre
+      label: Nombre
+      type: text
+      filterable: true
+      placeholder: "Ej. Nintendo Switch..."

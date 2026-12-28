@@ -1,0 +1,161 @@
+{% assign collection = site.data.collections | where: "id", page.collection_id | first %}
+{% assign items = site.data[collection.data_key] %}
+{% assign total_items = items.size | default: 0 %}
+
+<section class="collection-header" style="--collection-accent: {{ collection.accent | default: '#6366f1' }};">
+  <nav class="breadcrumbs" aria-label="Ruta de navegación">
+    <a href="{{ '/' | relative_url }}">Colecciones</a>
+    <span aria-hidden="true">/</span>
+    <span>{{ collection.name }}</span>
+  </nav>
+
+  <div class="collection-hero">
+    <div class="collection-hero-icon" aria-hidden="true">{{ collection.icon }}</div>
+    <div class="collection-hero-text">
+      <div class="collection-title-row">
+        <h1>{{ collection.name }}</h1>
+        <span class="count-pill">{{ total_items }} {% if total_items == 1 %}elemento{% else %}elementos{% endif %}</span>
+      </div>
+      {% if collection.description %}
+      <p class="collection-description">{{ collection.description }}</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="filters-panel" aria-label="Filtros de colección" data-collection-filters>
+  <div class="filters-grid">
+    {% for field in collection.fields %}
+      {% if field.filterable %}
+        <div class="filter-control">
+          <label for="filter-{{ field.key }}" class="filter-label">{{ field.label }}</label>
+          {% if field.type == "select" %}
+            {% assign raw_values = items | map: field.key | uniq | sort %}
+            <select
+              id="filter-{{ field.key }}"
+              class="filter-input filter-select"
+              data-filter-field="{{ field.key }}"
+              data-filter-type="select"
+            >
+              <option value="">Todos</option>
+              {% for val in raw_values %}
+                {% unless val == blank %}
+                <option value="{{ val | escape }}">{{ val }}</option>
+                {% endunless %}
+              {% endfor %}
+            </select>
+          {% else %}
+            <input
+              type="search"
+              id="filter-{{ field.key }}"
+              class="filter-input"
+              placeholder="{{ field.placeholder | default: 'Filtrar...' }}"
+              autocomplete="off"
+              data-filter-field="{{ field.key }}"
+              data-filter-type="text"
+            >
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="filters-footer">
+    <p class="results-counter" data-results-counter>
+      Mostrando <strong>{{ total_items }}</strong> de <strong>{{ total_items }}</strong> elementos
+    </p>
+    <button type="button" class="btn-reset" data-reset-filters hidden>Limpiar filtros</button>
+  </div>
+</section>
+
+{% if items and items.size > 0 %}
+<section class="items-grid" data-items-grid aria-label="Listado de {{ collection.name }}">
+  {% for item in items %}
+    {% assign title_val = item[collection.title_field] %}
+    {% assign subtitle_val = "" %}
+    {% if collection.subtitle_field %}
+      {% assign subtitle_val = item[collection.subtitle_field] %}
+    {% endif %}
+    {% assign badge_val = "" %}
+    {% if collection.badge_field %}
+      {% assign badge_val = item[collection.badge_field] %}
+    {% endif %}
+
+    {% assign img_src = "" %}
+    {% if item.imagen and item.imagen != "" %}
+      {% if item.imagen contains "://" %}
+        {% assign img_src = item.imagen %}
+      {% else %}
+        {% assign img_src = item.imagen | relative_url %}
+      {% endif %}
+    {% endif %}
+
+    <article
+      class="item-card"
+      tabindex="0"
+      role="button"
+      aria-label="Ver detalles de {{ title_val | escape }}"
+      data-item-card
+      data-title="{{ title_val | escape }}"
+      data-subtitle="{{ subtitle_val | escape }}"
+      data-badge="{% if badge_val != blank %}{{ collection.badge_prefix }}{{ badge_val | escape }}{% endif %}"
+      data-image="{{ img_src | escape }}"
+      {% for field in collection.fields %}
+      data-field-{{ field.key }}="{{ item[field.key] | escape }}"
+      {% endfor %}
+    >
+      <div class="item-media {% if img_src == '' %}is-fallback{% endif %}">
+        {% if img_src != "" %}
+          <img
+            src="{{ img_src }}"
+            alt="{{ title_val | escape }}"
+            loading="lazy"
+            decoding="async"
+            onerror="this.parentElement.classList.add('is-fallback'); this.remove();"
+          >
+        {% endif %}
+        <div class="item-placeholder" aria-hidden="true">
+          <span class="placeholder-icon">{{ collection.icon }}</span>
+          <span class="placeholder-text">Sin imagen</span>
+        </div>
+
+        {% if badge_val != blank %}
+          <span class="item-badge">{{ collection.badge_prefix }}{{ badge_val }}</span>
+        {% endif %}
+      </div>
+
+      <div class="item-body">
+        <h2 class="item-title">{{ title_val }}</h2>
+        {% if subtitle_val != blank %}
+          <p class="item-subtitle">{{ subtitle_val }}</p>
+        {% endif %}
+      </div>
+    </article>
+  {% endfor %}
+</section>
+
+<div class="empty-state" data-empty-state hidden>
+  <div class="empty-state-icon" aria-hidden="true">🔍</div>
+  <h3>No hay coincidencias</h3>
+  <p>Ningún elemento coincide con los filtros seleccionados.</p>
+  <button type="button" class="btn-primary" data-reset-filters-empty>Restablecer filtros</button>
+</div>
+{% else %}
+<div class="empty-state">
+  <div class="empty-state-icon" aria-hidden="true">{{ collection.icon }}</div>
+  <h3>Colección vacía</h3>
+  <p>Todavía no hay elementos cargados en esta colección.</p>
+</div>
+{% endif %}
+
+<dialog class="item-modal" id="item-detail-modal" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <button type="button" class="modal-close" id="modal-close-btn" aria-label="Cerrar detalle">✕</button>
+    <div class="modal-media" id="modal-media"></div>
+    <div class="modal-content">
+      <span class="modal-badge" id="modal-badge" hidden></span>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-subtitle" id="modal-subtitle" hidden></p>
+    </div>
+  </div>
+</dialog>

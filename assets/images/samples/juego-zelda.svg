@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="50%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="url(#bg)"/>
+  <circle cx="200" cy="210" r="110" fill="#4f46e5" opacity="0.22"/>
+  <polygon points="200,130 245,210 155,210" fill="url(#gold)"/>
+  <polygon points="155,210 200,290 110,290" fill="url(#gold)"/>
+  <polygon points="245,210 290,290 200,290" fill="url(#gold)"/>
+  <text x="200" y="370" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="22" font-weight="700">TEARS OF THE KINGDOM</text>
+  <text x="200" y="402" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="15">Nintendo Switch</text>
+</svg>

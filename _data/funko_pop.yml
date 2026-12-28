@@ -1,0 +1,19 @@
+- numero: "1156"
+  nombre: Spider-Man (Integrated Suit)
+  serie: Marvel
+  imagen: /assets/images/samples/funko-spiderman.svg
+
+- numero: "01"
+  nombre: Goku
+  serie: Dragon Ball Z
+  imagen: ""
+
+- numero: "539"
+  nombre: Geralt of Rivia
+  serie: The Witcher
+  imagen: ""
+
+- numero: "345"
+  nombre: Darth Vader
+  serie: Star Wars
+  imagen: ""
