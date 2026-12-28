@@ -1,19 +1,1136 @@
-- titulo: "The Legend of Zelda: Tears of the Kingdom"
-  consola: Nintendo Switch
-  imagen: /assets/images/samples/juego-zelda.svg
-
-- titulo: Elden Ring
-  consola: PlayStation 5
-  imagen: ""
-
-- titulo: Super Mario Odyssey
-  consola: Nintendo Switch
-  imagen: ""
-
-- titulo: Bloodborne
-  consola: PlayStation 4
-  imagen: ""
-
-- titulo: Halo Infinite
-  consola: Xbox Series X
-  imagen: ""
+- titulo: '24: The Game'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Ace Combat: Jefe de Escuadrón'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Age of Empires II: The Age of the Kings'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Alias
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Army Men: Team Assault'
+  consola: PS1
+  ean: ''
+  imagen: ''
+- titulo: Arthur y los Minimoys
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Assassin’s Creed
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Assassin’s Creed II
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Assassin’s Creed III
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Assassin’s Creed La Hermandad
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Assassin’s Creed Revelations
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: 'Assassin’s Crees IV: Black Flag'
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Astro Boy
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Battlefield 2: Modern Combat'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Battlefield 3
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Ben Hur
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Bioshock
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: 'Bob Esponja: El Vengador Amarillo'
+  consola: PSP
+  ean: ''
+  imagen: ''
+- titulo: 'Broken Sword: El Sueño del Dragón'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Brothers in Arms Earned in Blood
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Brothers in Arms Hell’s Highway
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: 'Call of Duty 2: Big Red One'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Call of Duty Ghosts
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Call of Duty Modern Warfare 2
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Call of Duty Modern Warfare 3
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Calll Of Duty Black Ops II
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: 'Calll Of Duty: Advanced Warfare'
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Cartero Paco
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Cheggers’ Party Quiz
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Cocoto Platform Jumper
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Colegas En El Bosque
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Comandos 2: Men Of Courage'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Commandos Strike Force
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Conflict Zone
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Conflict: Denied Ops'
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Crash Tag Team Racing
+  consola: PSP
+  ean: ''
+  imagen: ''
+- titulo: Crazy Frog Racer 2
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Crysis 2
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: 'CSI: Crime Scene Investigation - Las 3 Dimensiones Del Asesinato'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Darksiders
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Darksiders II
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Darkvoid
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Dead Island
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Dead Space
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Descubriendo a los Robinsons
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Destiny
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Deus Ex Human Revolution
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Diablo III
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Dirt Showdown
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Disney - Piratas del Caribe - En el fin del mundo
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Disney Piratas del Caribe - En el fin del mundo
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Disney Pixar WALL E Batallón de limpieza
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Disney Sign It: Pop Hits'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Disney Sing It: High School Musical 3: Fin de Curso'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Dragon Age: Origins'
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Dragon’s Dogma
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Duke Nukem Forever
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Dungeon Siege III
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Dynasty Warriors 4
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: El Código Da Vinci
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: El Espantatiburones
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: El mundo nunca es suficiente
+  consola: PS1
+  ean: ''
+  imagen: ''
+- titulo: 'El señor de los Anillos: El Retorno del Rey'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'El señor de los Anillos: Las Dos Torres'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Enemy Territory Quake Wars
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Enter the Matrix
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Eragon
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: F1 2012
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: F1 2012
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Fahrenheit
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Fallout 3
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: 'Fallout: New Vegas'
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Farcry 3
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Farcry 4
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: FIFA 06
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: FIFA 07
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: FIFA 08
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: FIFA 08
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: FIFA 09
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: FIFA 09
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: FIFA 10
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: FIFA 10
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: FIFA 11
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: FIFA 12
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: FIFA 13
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: FIFA 14
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: FIFA 15
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Fifa 17
+  consola: PS4
+  ean: ''
+  imagen: ''
+- titulo: FIFA 2013
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: FIFA Football 2004
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Final Fantasy VIII
+  consola: PS1
+  ean: ''
+  imagen: ''
+- titulo: Final Fantasy X
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Final Fantasy XIII-2
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Flushed Away
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Ford Racing 3
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Ford Street Racing
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Formula One 05
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Future Tactics - The Uprising
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Gadget & Gadgetinis
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Garfield Al rescate de Arlene
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Go Go Copter
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: God of War II
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: God of War III
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Gran Theft Auto V
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: 'Gran Turismo 5: Academy Edition'
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Grand Prix Challenge
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Grand Theft Auto III
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Grand Theft Auto IV
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Groovirider - Slot Car Racing
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Happy Feet
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Harley-Davidson Motor Cycles Race To The Rally
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Harry Potter and the Philosopher's Stone
+  consola: PS1
+  ean: ''
+  imagen: ''
+- titulo: Harry Potter y la Cámara Secreta
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Harry Potter: Quidditch Copa del Mundo'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Heavy Rain
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Hitman Absolution
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: 'Hunted: The Demon’s Forge'
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Indiana Jones y el Centro de los Reyes
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: International Golf Pro
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: International Snooker Championship
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Invizimals: El Reino Escondido'
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: 'James Cameron’s AVATAR: El Videojuego'
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Just Cause 2
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: 'Kane & Lynch 2: Dogs Days'
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Killzone 2
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: L.A Noire
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: 'Lara Croft Tomb Raider: Legend'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Lara Croft, Tomb Raider: el ángel de la oscuridad'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Las Crónicas de Narnia: El León, la Bruja y El Armario'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Leaderboard Golf
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Legancy of Kain: Souls Reaver'
+  consola: PS1
+  ean: ''
+  imagen: ''
+- titulo: LEGO Batman El Video Juego
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Lego Dimensions
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: 'LEGO Star Wars II: La Trilogía Original'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Los Caballeros del Zodiaco: The Hades'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Los increíbles
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Los Sims
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Los Sims 2 Mascotas
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Los Sims Toman la Calle
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Lost Planet 2
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Mafia II
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Marvel Super Hero Squad
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Medal of Honor European Assault
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Medal of Honor Frontline
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Medal of Honor Rising Sun
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Medal of Honor Warfighter
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: MediEvil
+  consola: PS1
+  ean: ''
+  imagen: ''
+- titulo: 'Metal Gear 2: Sons of Liberty'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Metal Gear Solid V: The Phantom Pain'
+  consola: PS4
+  ean: ''
+  imagen: ''
+- titulo: Metro Last Light
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Metropolismania 2
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Mind Quiz - Exercise Your Brain
+  consola: PSP
+  ean: ''
+  imagen: ''
+- titulo: Mirror's Edge
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: 'Mission: Impossible - Operation Surma'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Monopoly
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Monster Trux Extreme - Offroad Edition
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Mortal Kombat Trilogy
+  consola: PS1
+  ean: ''
+  imagen: ''
+- titulo: MotoGP 07
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: MotoGP 09/10
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: MotoGP2
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: MotoGP3
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: MotoGP4
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Naruto Ultimate Ninja Storm
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Naughty Bear
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: NBA 2K11
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: NBA 2K12
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: NBA 2K13
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: NBA 2K14
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: NBA 2K16
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: NBA 2K17
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: NBA 2K18
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: NBA 2K6
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: NBA 2K7
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: NBA 2K7
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: NBA 2K9
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: NBA LIVE 06
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: NBA LIVE 07
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: NBA LIVE 08
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: NBA LIVE 08
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: NBA LIVE 2003
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: NBA LIVE 2004
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: NHL 2K6
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Onimusha 3
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Operation Air Assault
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Pacific Warriors II: Dogfight!'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Paddington Bear
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Panzer Elite Action - Fields of Glory
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Payday 2
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Perdidos
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: PES 2008
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: PES 2009
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: PES 2010
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: PES 2011
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: PES 2013
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Phineas y Ferb A través de La 2da  Dimensión
+  consola: PSP
+  ean: ''
+  imagen: ''
+- titulo: 'Piratas del Caribe: El Cofre del Hombre Muerto'
+  consola: PSP
+  ean: ''
+  imagen: ''
+- titulo: 'Pirates of the Caribbean: The Legends of Jack Sparrow'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Playboy: The Masion'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Prince of Persia
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Pro Evolution Soccer 2008
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Pro Evolution Soccer 5
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Profesor Sudoku
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Prototype
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Quake II
+  consola: PS1
+  ean: ''
+  imagen: ''
+- titulo: Rayman M
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Rayman Raving Rabbids
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Red Baron
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Red Dead Redemption
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Resident Evil 2
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Resident Evil 3 Nemesis
+  consola: PS1
+  ean: ''
+  imagen: ''
+- titulo: Resident Evil 5 Gold Edition
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Resident Evil Operation Raccoon City
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: 'Resistente: Fall of Man'
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: 'Return of Castle Wolfenstein: Operation Resurrection'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Risk Dominio Total
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: RPM Tuning
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Saint Seiya: Brave Soldiers'
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Saints Row 2
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Saints Row IV
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Saints Row The Third
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Shadow Man
+  consola: PS1
+  ean: ''
+  imagen: ''
+- titulo: ShaunWhite Snowboarding
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Shrek 2
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Shrek Smash n’ Crash Racing
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Shrek Treasure Hunt
+  consola: PS1
+  ean: ''
+  imagen: ''
+- titulo: Skylanders Spyros’s Adventure
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: SmackDown vs Raw 2009
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Sniper Elite
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'SOCOM 3: U.S. Navy SEALS'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'SOCOM: U.S NAVY SEALs'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Sorcery
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Soulcalibur II
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Speed Racer El Videojuego
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Spider-man 2
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Splashdown
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Sprint Cars Road to Knoxville
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Stolen
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Summoner
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Syberia II
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Syphon Filter 2
+  consola: PS1
+  ean: ''
+  imagen: ''
+- titulo: Syphon Filter Dark Mirror
+  consola: PSP
+  ean: ''
+  imagen: ''
+- titulo: 'Tenchu: Stealth Assassins'
+  consola: PS1
+  ean: ''
+  imagen: ''
+- titulo: 'Tenchu: Wrath of Heaven'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Terminator 3: Rise of the Machines'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: The Bard’s Tale
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: The Elder Scroll Online
+  consola: PS4
+  ean: ''
+  imagen: ''
+- titulo: 'The Elders Scrolls V: Skyrim'
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: The Golden Compass
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: The Last of Us
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: 'The Mummy: Tomb of the Dragon Emperor'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: The Shadow of ZORRO
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: The Sniper 2
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: The Sum of All Fears
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Time Crisis 3
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Tom Clancy's Rainbow Six Vegas
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Tom Clancy's Rainbow Six Vegas 2
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Tom Clancy's Splinter Cell Chaos Theory
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Tom Clancy''s Splinter Cell: Pandora Tomorrow'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Tom Clancy’s Ghost Racon
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Tom Clancy’s Ghost Recon Advanced Warfighter
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Tom Clancy’s Ghost Recon Jungle Storm
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Tom Clancy’s Splinter Cell Double Angent
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Tomb Raider III
+  consola: PS1
+  ean: ''
+  imagen: ''
+- titulo: Tomorrow Never Dies
+  consola: PS1
+  ean: ''
+  imagen: ''
+- titulo: Tony Hawk's Pro Skater 3
+  consola: PS1
+  ean: ''
+  imagen: ''
+- titulo: Topspin 3
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Transformers
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Transformers: Revenge of the Fallen'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Trivial Pursuit
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Tron Evolution
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: 'True Crime: Streets of LA'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Turok
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: 'Turok: Evolution'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Uncharted 2: Among Thieves'
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: 'Uncharted 3: La Traición de Drake'
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: 'Uncharted: El Tesoro de Drake'
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: 'Underworld: The Eternal War'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'Vietcong: Purple Haze'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: Virtua Tennis 3
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: W2K17
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: Watch Dogs
+  consola: PS3
+  ean: ''
+  imagen: ''
+- titulo: World Series Of Poker Tornament of Champions
+  consola: PSP
+  ean: ''
+  imagen: ''
+- titulo: 'Wreckless: The Yakiza Missions'
+  consola: PS2
+  ean: ''
+  imagen: ''
+- titulo: 'WWII: Battle Over The Pacific'
+  consola: PS2
+  ean: ''
+  imagen: ''
