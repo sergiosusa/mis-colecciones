@@ -132,7 +132,7 @@ def resolve_image(page: Dict[str, Any]) -> str:
     return ""
 
 
-def query_database(token: str, database_id: str) -> List[Dict[str, Any]]:
+def query_database(token: str, database_id: str, collection_key: str = "") -> List[Dict[str, Any]]:
     url = f"https://api.notion.com/v1/databases/{database_id}/query"
     headers = {
         "Authorization": f"Bearer {token}",
@@ -145,6 +145,19 @@ def query_database(token: str, database_id: str) -> List[Dict[str, Any]]:
 
     while True:
         resp = requests.post(url, headers=headers, json=payload, timeout=30)
+        if not resp.ok:
+            label = f" para '{collection_key}'" if collection_key else ""
+            print(
+                f"Error de Notion ({resp.status_code}){label}: {resp.text}",
+                file=sys.stderr,
+            )
+            if resp.status_code == 404:
+                print(
+                    "Pista: asegúrate de que la base de datos original esté conectada con tu integración "
+                    "en Notion (··· -> Connections) y de que el secreto contenga el ID de 32 caracteres "
+                    "de la base de datos (no el de una vista '?v=' ni una vista enlazada).",
+                    file=sys.stderr,
+                )
         resp.raise_for_status()
         data = resp.json()
         pages.extend(data.get("results") or [])
@@ -221,11 +234,22 @@ def sort_items(collection_key: str, items: List[Dict[str, str]]) -> None:
         items.sort(key=lambda x: x["nombre"].lower())
 
 
+def normalize_database_id(raw: str) -> str:
+    cleaned = raw.strip().strip('"').strip("'").split("?", 1)[0].split("#", 1)[0]
+    match = re.search(
+        r"([0-9a-fA-F]{32}|[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+        cleaned.rstrip("/"),
+    )
+    if match:
+        return match.group(1)
+    return cleaned
+
+
 def resolve_database_id(env_names: Tuple[str, ...]) -> str:
     for env_name in env_names:
         value = os.environ.get(env_name, "").strip()
         if value:
-            return value
+            return normalize_database_id(value)
     return ""
 
 
@@ -245,7 +269,8 @@ def main() -> int:
             print(f"Omitiendo '{col_key}': no hay ID configurado ({' / '.join(env_names)}).")
             continue
 
-        pages = query_database(token, database_id)
+        print(f"Sincronizando '{col_key}'...")
+        pages = query_database(token, database_id, collection_key=col_key)
         for page in pages:
             page_id = page.get("id")
             if page_id and page_id not in page_cache:
