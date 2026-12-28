@@ -2,7 +2,7 @@ title: Mis Colecciones
 description: Catálogo de videojuegos, Funko Pop!, consolas y otros coleccionables.
 lang: es
 baseurl: ""
-url: ""
+url: "https://colecciones.sergiosusa.com"
 
 markdown: kramdown
 permalink: pretty
