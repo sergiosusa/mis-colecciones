@@ -1,48 +1,48 @@
 - numero: '03'
   nombre: Dark Wanderer
   serie: 'Diablo II: Resurrected'
-  imagen: ''
+  imagen: dark_wanderer.webp
 - numero: '16'
   nombre: Diablo
   serie: Diablo III
-  imagen: ''
+  imagen: diablo.webp
 - numero: '17'
   nombre: Tyrael
   serie: Diablo III
-  imagen: ''
+  imagen: tyrael.webp
 - numero: '992'
   nombre: Malthael
   serie: Diablo III
-  imagen: ''
+  imagen: malthael.webp
 - numero: '1047'
   nombre: Deckard Cain
   serie: Diablo III
-  imagen: ''
+  imagen: deckard_cain.webp
 - numero: '941'
   nombre: Druid
   serie: Diablo IV
-  imagen: ''
+  imagen: druid.webp
 - numero: '942'
   nombre: Lilith
   serie: Diablo IV
-  imagen: ''
+  imagen: lilith.webp
 - numero: '952'
   nombre: Inarius
   serie: Diablo IV
-  imagen: ''
+  imagen: inarius.webp
 - numero: '953'
   nombre: Treasure Goblin
   serie: Diablo IV
-  imagen: ''
+  imagen: theasure_goblin.webp
 - numero: '1008'
   nombre: Mephisto
   serie: Diablo IV
-  imagen: ''
+  imagen: mephisto.webp
 - numero: '1009'
   nombre: Rogue
   serie: Diablo IV
-  imagen: ''
+  imagen: rogue.webp
 - numero: '1010'
   nombre: The Butcher
   serie: Diablo IV
-  imagen: ''
+  imagen: the_butcher.webp
