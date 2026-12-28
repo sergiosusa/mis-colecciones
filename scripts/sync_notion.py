@@ -233,6 +233,43 @@ def build_item(
     return {}
 
 
+def item_identity(collection_key: str, item: Dict[str, Any]) -> Tuple[str, ...]:
+    if collection_key == "juegos":
+        return (
+            normalize_key(str(item.get("titulo") or "")),
+            normalize_key(str(item.get("consola") or "")),
+        )
+    if collection_key == "funko_pop":
+        return (
+            normalize_key(str(item.get("numero") or "")),
+            normalize_key(str(item.get("nombre") or "")),
+        )
+    if collection_key == "consolas":
+        return (normalize_key(str(item.get("nombre") or "")),)
+    return tuple(normalize_key(str(v)) for k, v in sorted(item.items()) if k != "imagen")
+
+
+def load_existing_images(output_file: Path, collection_key: str) -> Dict[Tuple[str, ...], str]:
+    if not output_file.exists():
+        return {}
+    try:
+        with output_file.open("r", encoding="utf-8") as fh:
+            data = yaml.safe_load(fh) or []
+    except (OSError, yaml.YAMLError):
+        return {}
+    if not isinstance(data, list):
+        return {}
+
+    images: Dict[Tuple[str, ...], str] = {}
+    for entry in data:
+        if not isinstance(entry, dict):
+            continue
+        img = str(entry.get("imagen") or "").strip()
+        if img:
+            images[item_identity(collection_key, entry)] = img
+    return images
+
+
 def sort_items(collection_key: str, items: List[Dict[str, str]]) -> None:
     if collection_key == "juegos":
         items.sort(key=lambda x: (x["titulo"].lower(), x["consola"].lower()))
@@ -286,6 +323,8 @@ def main() -> int:
                 if title:
                     page_cache[page_id] = title
 
+        output_file = DATA_DIR / f"{col_key}.yml"
+        existing_images = load_existing_images(output_file, col_key)
         items: List[Dict[str, str]] = []
 
         for page in pages:
@@ -294,12 +333,13 @@ def main() -> int:
             if not should_include_page(page, col_key):
                 continue
             item = build_item(page, col_key, token=token, page_cache=page_cache)
+            if not item.get("imagen"):
+                item["imagen"] = existing_images.get(item_identity(col_key, item), "")
             if any(v for k, v in item.items() if k != "imagen"):
                 items.append(item)
 
         sort_items(col_key, items)
 
-        output_file = DATA_DIR / f"{col_key}.yml"
         with output_file.open("w", encoding="utf-8") as fh:
             yaml.safe_dump(items, fh, allow_unicode=True, sort_keys=False, default_flow_style=False)
         print(f"Sincronizados {len(items)} elementos en {output_file.relative_to(ROOT_DIR)}")
