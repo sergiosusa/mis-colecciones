@@ -1,6 +1,8 @@
 - nombre: PS1
-  imagen: ''
+  imagen: playstation_1.webp
 - nombre: PS2
-  imagen: ''
+  imagen: playstation_2.webp
 - nombre: PS3
-  imagen: ''
+  imagen: playstation_3.webp
+- nombre: Wii
+  imagen: wii.webp
