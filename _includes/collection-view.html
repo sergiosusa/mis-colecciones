@@ -1,5 +1,14 @@
 {% assign collection = site.data.collections | where: "id", page.collection_id | first %}
 {% assign items = site.data[collection.data_key] %}
+{% if collection.data_key == "juegos" and items and items.size > 0 %}
+  {% assign sorted_items = "" | split: "" %}
+  {% assign consolas_list = items | map: "consola" | uniq | sort_natural %}
+  {% for c in consolas_list %}
+    {% assign group = items | where: "consola", c | sort_natural: "titulo" %}
+    {% assign sorted_items = sorted_items | concat: group %}
+  {% endfor %}
+  {% assign items = sorted_items %}
+{% endif %}
 {% assign total_items = items.size | default: 0 %}
 
 <section class="collection-header" style="--collection-accent: {{ collection.accent | default: '#6366f1' }};">

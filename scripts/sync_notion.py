@@ -272,7 +272,7 @@ def load_existing_images(output_file: Path, collection_key: str) -> Dict[Tuple[s
 
 def sort_items(collection_key: str, items: List[Dict[str, str]]) -> None:
     if collection_key == "juegos":
-        items.sort(key=lambda x: (x["titulo"].lower(), x["consola"].lower()))
+        items.sort(key=lambda x: (x["consola"].lower(), x["titulo"].lower()))
     elif collection_key == "funko_pop":
         items.sort(key=lambda x: (x["serie"].lower(), x["numero"].zfill(6), x["nombre"].lower()))
     elif collection_key == "consolas":
