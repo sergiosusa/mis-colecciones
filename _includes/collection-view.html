@@ -168,6 +168,12 @@
       <span class="modal-badge" id="modal-badge" hidden></span>
       <h3 class="modal-title" id="modal-title"></h3>
       <p class="modal-subtitle" id="modal-subtitle" hidden></p>
+      <dl
+        class="modal-details"
+        id="modal-details"
+        hidden
+        data-fields="{% for field in collection.fields %}{% if field.key != collection.title_field and field.key != collection.subtitle_field and field.key != collection.badge_field %}{{ field.key }}:{{ field.label | escape }}|{% endif %}{% endfor %}"
+      ></dl>
     </div>
   </div>
 </dialog>

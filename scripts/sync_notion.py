@@ -214,7 +214,18 @@ def build_item(
             token=token,
             page_cache=page_cache,
         )
-        return {"titulo": titulo, "consola": consola, "ean": ean, "imagen": imagen}
+        serial_number = extract_plain_text(
+            get_prop(props, "serial number", "serial_number", "numero de serie", "serial"),
+            token=token,
+            page_cache=page_cache,
+        )
+        return {
+            "titulo": titulo,
+            "consola": consola,
+            "ean": ean,
+            "serial_number": serial_number,
+            "imagen": imagen,
+        }
 
     if collection_key == "funko_pop":
         numero = extract_plain_text(get_prop(props, "numero", "number", "num", "#"), token=token, page_cache=page_cache)

@@ -22,6 +22,11 @@
       type: text
       filterable: true
       placeholder: "Ej. 004549642..."
+    - key: serial_number
+      label: Serial Number
+      type: text
+      filterable: true
+      placeholder: "Ej. SLES-02080..."
 
 - id: funko-pop
   data_key: funko_pop

@@ -83,6 +83,20 @@
   const modalTitle = document.getElementById("modal-title");
   const modalSubtitle = document.getElementById("modal-subtitle");
   const modalBadge = document.getElementById("modal-badge");
+  const modalDetails = document.getElementById("modal-details");
+
+  const detailFields = modalDetails
+    ? (modalDetails.dataset.fields || "")
+        .split("|")
+        .filter(Boolean)
+        .map((entry) => {
+          const sepIndex = entry.indexOf(":");
+          return {
+            key: sepIndex >= 0 ? entry.slice(0, sepIndex) : entry,
+            label: sepIndex >= 0 ? entry.slice(sepIndex + 1) : entry,
+          };
+        })
+    : [];
 
   function openModal(card) {
     if (!modal) return;
@@ -105,6 +119,32 @@
       modalBadge.hidden = false;
     } else {
       modalBadge.hidden = true;
+    }
+
+    if (modalDetails) {
+      modalDetails.innerHTML = "";
+      let hasDetails = false;
+
+      detailFields.forEach(({ key, label }) => {
+        const value = (card.getAttribute(`data-field-${key}`) || "").trim();
+        if (!value) return;
+
+        const row = document.createElement("div");
+        row.className = "modal-detail-row";
+
+        const dt = document.createElement("dt");
+        dt.textContent = label;
+
+        const dd = document.createElement("dd");
+        dd.textContent = value;
+
+        row.appendChild(dt);
+        row.appendChild(dd);
+        modalDetails.appendChild(row);
+        hasDetails = true;
+      });
+
+      modalDetails.hidden = !hasDetails;
     }
 
     modalMedia.innerHTML = "";
