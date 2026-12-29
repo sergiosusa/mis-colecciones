@@ -2,7 +2,6 @@ name: Sincronizar colecciones desde Notion
 
 on:
   schedule:
-    # Todos los días a las 06:00 UTC (ajusta a '0 4 * * *' / '0 5 * * *' si deseas 06:00 hora España)
     - cron: "0 6 * * *"
   workflow_dispatch:
 
