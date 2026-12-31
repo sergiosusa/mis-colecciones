@@ -116,14 +116,14 @@
       data-field-{{ field.key }}="{{ item[field.key] | escape }}"
       {% endfor %}
     >
-      <div class="item-media {% if img_src == '' %}is-fallback{% endif %}">
+      <div class="item-media {% if img_src == '' %}is-fallback{% else %}is-loading{% endif %}">
         {% if img_src != "" %}
           <img
-            src="{{ img_src }}"
+            data-src="{{ img_src }}"
             alt="{{ title_val | escape }}"
             loading="lazy"
             decoding="async"
-            onerror="this.parentElement.classList.add('is-fallback'); this.remove();"
+            class="lazy-img"
           >
         {% endif %}
         <div class="item-placeholder" aria-hidden="true">

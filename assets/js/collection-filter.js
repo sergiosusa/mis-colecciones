@@ -10,6 +10,63 @@
   const emptyResetBtn = document.querySelector("[data-reset-filters-empty]");
   const emptyState = document.querySelector("[data-empty-state]");
 
+  // Carga diferida bajo demanda (IntersectionObserver)
+  const lazyImages = Array.from(grid.querySelectorAll("img[data-src]"));
+
+  function loadImage(img) {
+    const src = img.dataset.src;
+    if (!src) return;
+
+    const media = img.parentElement;
+    img.removeAttribute("data-src");
+
+    const markLoaded = () => {
+      img.classList.add("is-loaded");
+      if (media) media.classList.remove("is-loading");
+    };
+
+    const markError = () => {
+      if (media) {
+        media.classList.remove("is-loading");
+        media.classList.add("is-fallback");
+      }
+      img.remove();
+    };
+
+    img.addEventListener("load", markLoaded, { once: true });
+    img.addEventListener("error", markError, { once: true });
+    img.src = src;
+
+    if (img.complete) {
+      if (img.naturalWidth > 0) {
+        markLoaded();
+      } else {
+        markError();
+      }
+    }
+  }
+
+  if ("IntersectionObserver" in window && lazyImages.length > 0) {
+    const imageObserver = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const img = entry.target;
+          observer.unobserve(img);
+          loadImage(img);
+        });
+      },
+      {
+        rootMargin: "300px 0px",
+        threshold: 0.01,
+      }
+    );
+
+    lazyImages.forEach((img) => imageObserver.observe(img));
+  } else {
+    lazyImages.forEach(loadImage);
+  }
+
   function normalizeText(value) {
     return (value || "")
       .toString()

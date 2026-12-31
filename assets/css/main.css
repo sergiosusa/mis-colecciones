@@ -717,7 +717,39 @@ h6 {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 300ms ease;
+  transition: transform 300ms ease, opacity 220ms ease;
+}
+
+.item-media img.lazy-img {
+  opacity: 0;
+}
+
+.item-media img.lazy-img.is-loaded {
+  opacity: 1;
+}
+
+.item-media.is-loading::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0.02) 25%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0.02) 75%
+  );
+  background-size: 200% 100%;
+  animation: media-shimmer 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes media-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 .item-card:hover .item-media img {
