@@ -21,6 +21,7 @@ COLLECTION_ENV_MAP: Dict[str, Tuple[str, ...]] = {
     "consolas": ("NOTION_DATABASE_CONSOLAS",),
     "juegos": ("NOTION_DATABASE_JUEGOS", "NOTION_DATABASE_ID"),
     "funko_pop": ("NOTION_DATABASE_FUNKO_POP",),
+    "alienware_arena": ("NOTION_DATABASE_ALIENWARE_ARENA",),
 }
 
 
@@ -241,6 +242,15 @@ def build_item(
         nombre = extract_plain_text(get_prop(props, "nombre", "name", "titulo", "title", "consola"), token=token, page_cache=page_cache)
         return {"nombre": nombre, "imagen": imagen}
 
+    if collection_key == "alienware_arena":
+        nombre = extract_plain_text(get_prop(props, "nombre", "name", "titulo", "title"), token=token, page_cache=page_cache)
+        identificador = extract_plain_text(
+            get_prop(props, "identifier", "identificador", "id", "codigo"),
+            token=token,
+            page_cache=page_cache,
+        )
+        return {"nombre": nombre, "identificador": identificador, "imagen": imagen}
+
     return {}
 
 
@@ -257,6 +267,11 @@ def item_identity(collection_key: str, item: Dict[str, Any]) -> Tuple[str, ...]:
         )
     if collection_key == "consolas":
         return (normalize_key(str(item.get("nombre") or "")),)
+    if collection_key == "alienware_arena":
+        return (
+            normalize_key(str(item.get("identificador") or "")),
+            normalize_key(str(item.get("nombre") or "")),
+        )
     return tuple(normalize_key(str(v)) for k, v in sorted(item.items()) if k != "imagen")
 
 
@@ -288,6 +303,8 @@ def sort_items(collection_key: str, items: List[Dict[str, str]]) -> None:
         items.sort(key=lambda x: (x["serie"].lower(), x["numero"].zfill(6), x["nombre"].lower()))
     elif collection_key == "consolas":
         items.sort(key=lambda x: x["nombre"].lower())
+    elif collection_key == "alienware_arena":
+        items.sort(key=lambda x: (x["nombre"].lower(), x["identificador"].lower()))
 
 
 def normalize_database_id(raw: str) -> str:

@@ -7,11 +7,12 @@ Sitio estático en **Jekyll** con diseño moderno oscuro para organizar coleccio
 - **Juegos**: `titulo`, `consola`, `ean`, `serial_number`, `imagen`
 - **Funko Pop!**: `numero`, `nombre`, `serie`, `imagen`
 - **Consolas**: `nombre`, `imagen`
+- **Alienware Arena**: `nombre`, `identificador`, `imagen`
 
 ## Estructura del proyecto
 
 - `_data/collections.yml`: Índice de colecciones y definición de campos filtrables.
-- `_data/juegos.yml`, `_data/funko_pop.yml`, `_data/consolas.yml`: Elementos de cada colección.
+- `_data/juegos.yml`, `_data/funko_pop.yml`, `_data/consolas.yml`, `_data/alienware_arena.yml`: Elementos de cada colección.
 - `colecciones/*.md`: Páginas de cada colección.
 - `scripts/sync_notion.py`: Script que consulta Notion y actualiza los archivos YAML en `_data/`.
 - `.github/workflows/sync-notion.yml`: GitHub Action programado todos los días a las 06:00 UTC y ejecutable manualmente (`workflow_dispatch`).
@@ -26,6 +27,7 @@ En **Settings → Secrets and variables → Actions** del repositorio debes tene
    - `NOTION_DATABASE_JUEGOS` (también acepta `NOTION_DATABASE_ID` como respaldo).
    - `NOTION_DATABASE_FUNKO_POP`
    - `NOTION_DATABASE_CONSOLAS`
+   - `NOTION_DATABASE_ALIENWARE_ARENA`
 
    > Si alguna colección todavía no tiene su secreto configurado, el script la omite y mantiene su archivo YAML actual sin sobrescribirlo.
 
@@ -36,6 +38,7 @@ Cada colección tiene su propia base de datos. El script tolera mayúsculas, min
 - Para **Juegos**: `Nombre` / `Título` (Title/Text), `Consola` (Relation/Select/Text), `EAN` (Text), `Serial Number` (Text), `Imagen` (URL / External).
 - Para **Funko Pop!**: `Number` / `Número` (Text/Number), `Name` / `Nombre` (Title/Text), `Collection` / `Serie` (Text/Select), `Image` / `Imagen` (URL / Text / External).
 - Para **Consolas**: `Nombre` (Title/Text), `La tengo` (Checkbox; solo se sincronizan las marcadas), `Imagen` (URL / External).
+- Para **Alienware Arena**: `Name` / `Nombre` (Title/Text), `Identifier` / `Identificador` (Text), `Image` / `Imagen` (URL / Text / External).
 
 ## Desarrollo local con Docker
 

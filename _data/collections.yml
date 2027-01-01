@@ -69,3 +69,24 @@
       type: text
       filterable: true
       placeholder: "Ej. Nintendo Switch..."
+
+- id: alienware-arena
+  data_key: alienware_arena
+  name: Alienware Arena
+  description: Artículos exclusivos obtenidos en la plataforma Alienware Arena.
+  icon: "👽"
+  accent: "#10b981"
+  url: /colecciones/alienware-arena/
+  title_field: nombre
+  subtitle_field: identificador
+  fields:
+    - key: nombre
+      label: Nombre
+      type: text
+      filterable: true
+      placeholder: "Ej. Avatar, Marco..."
+    - key: identificador
+      label: Identificador
+      type: text
+      filterable: true
+      placeholder: "Ej. AWA-..."
