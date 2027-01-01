@@ -22,6 +22,7 @@ COLLECTION_ENV_MAP: Dict[str, Tuple[str, ...]] = {
     "juegos": ("NOTION_DATABASE_JUEGOS", "NOTION_DATABASE_ID"),
     "funko_pop": ("NOTION_DATABASE_FUNKO_POP",),
     "alienware_arena": ("NOTION_DATABASE_ALIENWARE_ARENA",),
+    "varios": ("NOTION_DATABASE_VARIOS",),
 }
 
 
@@ -251,6 +252,20 @@ def build_item(
         )
         return {"nombre": nombre, "identificador": identificador, "imagen": imagen}
 
+    if collection_key == "varios":
+        nombre = extract_plain_text(get_prop(props, "nombre", "name", "titulo", "title"), token=token, page_cache=page_cache)
+        identificador = extract_plain_text(
+            get_prop(props, "identifier", "identificador", "id", "codigo"),
+            token=token,
+            page_cache=page_cache,
+        )
+        detalles = extract_plain_text(
+            get_prop(props, "detalles", "detalle", "details", "descripcion", "description", "notas", "notes"),
+            token=token,
+            page_cache=page_cache,
+        )
+        return {"nombre": nombre, "identificador": identificador, "detalles": detalles, "imagen": imagen}
+
     return {}
 
 
@@ -267,7 +282,7 @@ def item_identity(collection_key: str, item: Dict[str, Any]) -> Tuple[str, ...]:
         )
     if collection_key == "consolas":
         return (normalize_key(str(item.get("nombre") or "")),)
-    if collection_key == "alienware_arena":
+    if collection_key in ("alienware_arena", "varios"):
         return (
             normalize_key(str(item.get("identificador") or "")),
             normalize_key(str(item.get("nombre") or "")),
@@ -303,7 +318,7 @@ def sort_items(collection_key: str, items: List[Dict[str, str]]) -> None:
         items.sort(key=lambda x: (x["serie"].lower(), x["numero"].zfill(6), x["nombre"].lower()))
     elif collection_key == "consolas":
         items.sort(key=lambda x: x["nombre"].lower())
-    elif collection_key == "alienware_arena":
+    elif collection_key in ("alienware_arena", "varios"):
         items.sort(key=lambda x: (x["nombre"].lower(), x["identificador"].lower()))
 
 

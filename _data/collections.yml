@@ -90,3 +90,29 @@
       type: text
       filterable: true
       placeholder: "Ej. AWA-..."
+
+- id: varios
+  data_key: varios
+  name: Varios
+  description: Figuras sueltas, artículos variados y piezas especiales de la colección.
+  icon: "🧩"
+  accent: "#f59e0b"
+  url: /colecciones/varios/
+  title_field: nombre
+  subtitle_field: identificador
+  fields:
+    - key: nombre
+      label: Nombre
+      type: text
+      filterable: true
+      placeholder: "Ej. Figura, Llavero..."
+    - key: identificador
+      label: Identificador
+      type: text
+      filterable: true
+      placeholder: "Ej. VAR-..."
+    - key: detalles
+      label: Detalles
+      type: text
+      filterable: true
+      placeholder: "Ej. Edición especial..."
