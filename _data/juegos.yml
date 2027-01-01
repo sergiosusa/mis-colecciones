@@ -3,6 +3,16 @@
   ean: '790561524120'
   serial_number: SLES-03633
   imagen: ps1_army_men_team_assault.webp
+- titulo: Command & Conquer - Retaliation
+  consola: PS1
+  ean: '5028587081941'
+  serial_number: SLES-01343
+  imagen: ps1_command_conquer_retaliation.webp
+- titulo: Command & Conquer Red Alert
+  consola: PS1
+  ean: '5028587081446'
+  serial_number: SLES-00949
+  imagen: ps1_command_conquer_red_alert.webp
 - titulo: El mundo nunca es suficiente
   consola: PS1
   ean: '5030934024891'
